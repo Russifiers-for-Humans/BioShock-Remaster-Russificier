@@ -10,7 +10,7 @@
 #define AppDescription "Русификатор текста и звука"                                     ; Описание программы
 #define Typ "Russificier"                                                                    ; Тип приложения
 ; Практически никогда не меняется
-#define AppVer "1.0"                                                                        ; Версия установщика
+#define AppVer "2.0"                                                                        ; Версия установщика
 #define Platz "C:\Users\TeMeR\Documents\GitHub"                                                    ; Место
 ; Константы
 #define Copyright "Folk"                                                                  ; (констант)Копирайт
@@ -68,9 +68,9 @@ DisableWelcomePage=no
 ;Если установлено значение «нет», включает страницу "Спасибо за установку"
 DisableFinishedPage=no
 //--------------------------------------Compression--------------------------------------\\
-DiskSpanning=true
+;DiskSpanning=true
 ; Размер в байтах твоего setup1.bin
-DiskSliceSize=2100000000
+;DiskSliceSize=2100000000
 ; Метод сжатия
 Compression=lzma2/ultra64
 ; Если установлено значение «да»,включает сжатие в один поток(лучше сжимает, но проблем больше) 
@@ -102,11 +102,15 @@ Name: "Rus\sound";    Description: "звука"; Types: full
 ; Ресурсы
 Source: {#Location}\{#FolderUnArcivProg}\*;  DestDir: "{tmp}";      Flags: deleteafterinstall
 
+;Source: {#Location}\{#GameName}\Rus\text\*;  DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: Rus\text
+;Source: {#Location}\{#GameName}\Rus\sound\*;  DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: Rus\sound
 
-Source: {#Location}\{#GameName}\Rus\text\*;  DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: Rus\text
-Source: {#Location}\{#GameName}\Rus\sound\*;  DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs; Components: Rus\sound
+Source: "{tmp}\text.zip";                   DestDir: "{tmp}";                     Components: Rus\text;   Flags: external deleteafterinstall; ExternalSize: 164378475
+Source: "{tmp}\sound.7z";                  DestDir: "{tmp}";                     Components: Rus\sound;  Flags: external deleteafterinstall; ExternalSize: 2103475434
 
-Source: {#Location}\{#GameName}\zip\*;       DestDir: "{tmp}";      Flags: deleteafterinstall;Components: Rus\sound
+;Source: {#Location}\{#GameName}\zip\text\*;       DestDir: "{tmp}";      Flags: deleteafterinstall;Components: Rus\text
+;Source: {#Location}\{#GameName}\zip\sound\*;       DestDir: "{tmp}";      Flags: deleteafterinstall;Components: Rus\sound
+
 
 [Icons]
 ; Ярлык
@@ -115,17 +119,13 @@ Name: "{userprograms}\{#AppPublisher}\{#GameName}\{cm:ProgramOnTheWeb,{#ProductV
 Name: "{userprograms}\{#AppPublisher}\{#GameName}\{cm:UninstallProgram,{#ProductVerName}}"; Filename: "{uninstallexe}"
 
 [Run]
- ;На финальной страницу спрашивает о запуске финального продукта
 ;Filename: "{tmp}\{#UnArcivProg}"; Parameters: "x {tmp}\{#Arciv} -y -o""{app}"""
-Filename: "{tmp}\{#UnArcivProg}"; Parameters: "x {tmp}\ContentBaked.zip.001 -y -o""{app}\""";     Components: Rus\sound   
+Filename: "{tmp}\{#UnArcivProg}"; Parameters: "x {tmp}\text.zip  -y -o""{app}\""";        Components: Rus\text;  
+Filename: "{tmp}\{#UnArcivProg}"; Parameters: "x {tmp}\sound.7z  -y -o""{app}\""";        Components: Rus\sound; 
  
 [UninstallDelete]
-Type: files;          Name: "{app}\ContentBaked\pc\Sounds_Windows\streams_1_audio.fsb"; Components: Rus\sound      
-Type: files;          Name: "{app}\ContentBaked\pc\BinkMovies\DC_7-Gauntlet.bik"; Components: Rus\sound      
-Type: files;          Name: "{app}\ContentBaked\pc\BinkMovies\DC_6-Slums.bik"; Components: Rus\sound      
-Type: files;          Name: "{app}\ContentBaked\pc\BinkMovies\DC_5-Hephaestus.bik"; Components: Rus\sound      
-Type: files;          Name: "{app}\ContentBaked\pc\BinkMovies\DC_4-Recreation.bik"; Components: Rus\sound      
-Type: files;          Name: "{app}\ContentBaked\pc\BinkMovies\ATTRACTMOVIE.bik"; Components: Rus\sound                
+Type: files; 		  Name: "{app}\Readme_rus.rtf";                                  Components: Rus\text  
+Type: filesandordirs; Name: "{app}\ContentBaked";      Components: Rus                   
 
 [Code]
 var
@@ -153,6 +153,50 @@ begin
     end;
   end;
   Result := InstallationPath;
+end;
+
+//Downloader
+var
+  DownloadPage: TDownloadWizardPage;
+
+function OnDownloadProgress(const Url, FileName: String; const Progress, ProgressMax: Int64): Boolean;
+begin
+  if Progress = ProgressMax then
+    Log(Format('Successfully downloaded file to {tmp}: %s', [FileName]));
+  Result := True;
+end;
+
+procedure InitializeWizard;
+begin
+  DownloadPage := CreateDownloadPage(SetupMessage(msgWizardPreparing), SetupMessage(msgPreparingDesc), @OnDownloadProgress);
+end;
+function NextButtonClick(CurPageID: Integer): Boolean;
+begin
+  if CurPageID = wpReady then begin
+    DownloadPage.Clear;// sha256 7z
+  if IsComponentSelected('Rus\text') then begin
+      DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Remaster-Russificier/releases/download/Final/text.zip', 'text.zip', 'e25fe84213062fc594d1c2944a73d730bdeb5f5f5266b72d21d125dc282e7815');
+    end;
+  if IsComponentSelected('Rus\sound') then begin
+      DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Remaster-Russificier/releases/download/Final/sound.7z', 'sound.7z', '84ca373595ad554a8226c2d054a3c4c2404572d11a179b7d6c5386701f07c2d2');
+  end;
+    DownloadPage.Show;
+    try
+      try
+        DownloadPage.Download; // This downloads the files to {tmp}
+        Result := True;
+      except
+        if DownloadPage.AbortedByUser then
+          Log('Aborted by user.')
+        else
+          SuppressibleMsgBox(AddPeriod(GetExceptionMessage), mbCriticalError, MB_OK, IDOK);
+        Result := False;
+      end;
+    finally
+      DownloadPage.Hide;
+    end;
+  end else
+    Result := True;
 end;
 
 [Languages]
