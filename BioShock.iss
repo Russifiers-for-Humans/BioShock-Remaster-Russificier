@@ -1,4 +1,4 @@
-﻿; Инструкция https://jrsoftware.org/ishelp/index.php
+; Инструкция https://jrsoftware.org/ishelp/index.php
 
 ; Всегда меняются
 #define GameName "BioShock Remaster"                                          ; Название игры (путь к игре на диске)
@@ -266,13 +266,13 @@ begin
           Log('Using local files placed next to the installer.');
         end else begin
           NeedDownload := True;
-          DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Russificier/releases/download/Final/commentsDevs.zip.001', 'commentsDevs.zip.001', '20c20025fbfd101b0df528c01566fdb03c1c6219cd6ae77f78e882e24adbc48a');
-          DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Russificier/releases/download/Final/commentsDevs.zip.002', 'commentsDevs.zip.002', 'fd959fad4dcedc0fcfdc0db4588827e44a0cdc486765ff6db031cb142ac42bfc');
+          DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Remaster-Russificier/releases/download/Final/commentsDevs.zip.001', 'commentsDevs.zip.001', '20c20025fbfd101b0df528c01566fdb03c1c6219cd6ae77f78e882e24adbc48a');
+          DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Remaster-Russificier/releases/download/Final/commentsDevs.zip.002', 'commentsDevs.zip.002', 'fd959fad4dcedc0fcfdc0db4588827e44a0cdc486765ff6db031cb142ac42bfc');
         end;
       end else begin
         NeedDownload := True;
-        DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Russificier/releases/download/Final/commentsDevs.zip.001', 'commentsDevs.zip.001', '20c20025fbfd101b0df528c01566fdb03c1c6219cd6ae77f78e882e24adbc48a');
-        DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Russificier/releases/download/Final/commentsDevs.zip.002', 'commentsDevs.zip.002', 'fd959fad4dcedc0fcfdc0db4588827e44a0cdc486765ff6db031cb142ac42bfc');
+        DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Remaster-Russificier/releases/download/Final/commentsDevs.zip.001', 'commentsDevs.zip.001', '20c20025fbfd101b0df528c01566fdb03c1c6219cd6ae77f78e882e24adbc48a');
+        DownloadPage.Add('https://github.com/Russifiers-for-Humans/BioShock-Remaster-Russificier/releases/download/Final/commentsDevs.zip.002', 'commentsDevs.zip.002', 'fd959fad4dcedc0fcfdc0db4588827e44a0cdc486765ff6db031cb142ac42bfc');
       end;
     end;
     if NeedDownload then begin
