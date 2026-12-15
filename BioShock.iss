@@ -11,7 +11,7 @@
 #define AppDescription "Русификатор текста и звука"                                     ; Описание программы
 #define Typ "Russificier"                                                                    ; Тип приложения
 ; Практически никогда не меняется
-#define AppVer "3.0"                                                                        ; Версия установщика
+#define AppVer "3.1"                                                                        ; Версия установщика
 #define Platz "C:\Users\TeMeR\Documents\GitHub"                                                    ; Место
 ; Константы
 #define Copyright "Folk"                                                                  ; (констант)Копирайт
