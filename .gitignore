@@ -1,0 +1,10 @@
+# Релизные артефакты: в git не кладём (GitHub отклоняет файлы >100 МБ),
+# выкладываются в релизы GitHub Releases.
+Russificier-BioShock-Legacy-Edition.exe
+text.zip
+sound.zip
+commentsDevs.zip.001
+commentsDevs.zip.002
+commentsDevs.Source.7z
+
+# текст, разбивные тома звука (каждый <100 МБ).
